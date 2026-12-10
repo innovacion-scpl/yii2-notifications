@@ -3,7 +3,9 @@
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 use yii\grid\GridView;
+use yii\helpers\StringHelper;
 use kartik\dialog\Dialog;
+use webzop\notifications\AdminAsset;
 /* @var $this yii\web\View */
 /* @var $searchModel backend\models\CentroCostoSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -11,6 +13,7 @@ use kartik\dialog\Dialog;
 $this->title = 'Tipos de notificación';
 $this->params['breadcrumbs'][] = $this->title;
 
+AdminAsset::register($this);
 echo Dialog::widget(['overrideYiiConfirm' => true]);
 
 ?>
@@ -36,7 +39,20 @@ echo Dialog::widget(['overrideYiiConfirm' => true]);
             ],
             [
                 'attribute' => 'content',
-                'label' => "Contenido"
+                'label' => "Contenido",
+                'format' => 'raw',
+                'contentOptions' => ['class' => 'col-contenido'],
+                'value' => function ($model) {
+                    $corto = StringHelper::truncate($model->content, 72);
+                    if ($corto === $model->content) {
+                        return Html::encode($model->content);
+                    }
+                    return Html::tag('div',
+                        Html::tag('span', Html::encode($corto), ['class' => 'contenido-corto']) .
+                        Html::tag('span', Html::encode($model->content), ['class' => 'contenido-completo']),
+                        ['class' => 'contenido-toggle', 'title' => 'Click para ver/ocultar el contenido completo']
+                    );
+                }
             ],
             'view',
             [

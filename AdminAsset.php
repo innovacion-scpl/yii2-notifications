@@ -28,6 +28,7 @@ class AdminAsset extends AssetBundle
      */
     public $css = [
         // 'css/notifications.css',
+        'css/admin.css',
     ];
 
     /**

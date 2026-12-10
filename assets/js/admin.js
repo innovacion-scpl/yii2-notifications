@@ -32,3 +32,8 @@ function asignarDesasignarNoti(check, canal_id, notificacion_id, url, user_id){
         }
     });
 }
+
+// Muestra/oculta el contenido completo de una celda truncada (delegado: sobrevive a recargas Pjax)
+$(document).on('click', '.contenido-toggle', function () {
+    $(this).toggleClass('expandido');
+});

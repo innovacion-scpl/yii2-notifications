@@ -14,7 +14,7 @@ use yii\helpers\VarDumper;
  * @property CanalNotificacion $canal
  * @property TipoNotificacion $tipoNotificacion
  */
-class TipoNotificacionCanal extends \yii\db\ActiveRecord
+class TipoNotificacionCanal extends BaseActiveRecord
 {
     
     /**

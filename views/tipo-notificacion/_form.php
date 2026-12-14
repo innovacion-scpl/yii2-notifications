@@ -24,7 +24,7 @@ use yii\bootstrap5\ActiveForm;
             </div>
             <div class="row">
                 <div class="col-12">
-                    <?= $form->field($model, 'content')->widget(Summernote::class, [
+                    <?= $form->field($model, 'content', ['errorOptions' => ['class' => 'invalid-feedback d-block']])->widget(Summernote::class, [
                         'useKrajeePresets' => true,
                         // other widget settings
                     ]);?>

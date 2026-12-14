@@ -5,13 +5,6 @@ use yii\db\Migration;
 
 class m250711_143049_canal_user extends Migration
 {
-
-    public function init()
-    {
-        $this->db = 'db';
-        parent::init();
-    }
-
     public function safeUp()
     {
         $tableOptions = 'ENGINE=InnoDB';

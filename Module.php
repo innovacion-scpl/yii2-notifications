@@ -4,11 +4,36 @@ namespace webzop\notifications;
 
 use Yii;
 use yii\base\InvalidParamException;
+use yii\db\Connection;
+use yii\di\Instance;
 
 class Module extends \yii\base\Module
 {
 
     public $channels = [];
+
+    /**
+     * @var Connection|array|string conexión a la base donde se guardan las notificaciones.
+     * Opcional: por defecto usa 'db', la conexión del propio sistema.
+     * Acepta el nombre de un componente o una instancia de yii\db\Connection.
+     */
+    public $db = 'db';
+
+    public function init()
+    {
+        parent::init();
+        $this->db = Instance::ensure($this->db, Connection::class);
+    }
+
+    /**
+     * Conexión configurada en el módulo 'notifications', o la del sistema si el módulo no está configurado.
+     * @return Connection
+     */
+    public static function getConnection()
+    {
+        $module = Yii::$app->getModule('notifications');
+        return $module ? $module->db : Yii::$app->getDb();
+    }
 
     /**
      * Send a notification to all channels

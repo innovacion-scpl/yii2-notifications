@@ -5,13 +5,6 @@ use yii\db\Migration;
 
 class m250711_143050_Relations extends Migration
 {
-
-    public function init()
-    {
-       $this->db = 'db';
-       parent::init();
-    }
-
     public function safeUp()
     {
         $this->addForeignKey('fk_tipo_notificacion_canal_id_canal',

@@ -1,0 +1,7 @@
+/* Columna de contenido con ancho fijo (72 caracteres) y despliegue al hacer click */
+.col-contenido, .contenido-toggle { width: 72ch; max-width: 72ch; }
+.contenido-toggle { cursor: pointer; }
+.contenido-toggle .contenido-corto { display: block; white-space: nowrap; }
+.contenido-toggle .contenido-completo,
+.contenido-toggle.expandido .contenido-corto { display: none; }
+.contenido-toggle.expandido .contenido-completo { display: block; white-space: normal !important; overflow-wrap: anywhere; }

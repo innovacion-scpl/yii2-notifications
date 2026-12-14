@@ -15,7 +15,7 @@ use Yii;
  * @property TipoNotificacionCanal[] $tipoNotificacionCanals
  * @property TipoNotificacion[] $tipoNotificacions
  */
-class CanalNotificacion extends \yii\db\ActiveRecord
+class CanalNotificacion extends BaseActiveRecord
 {
     const ID_CANAL_EMAIL = 1;
     CONST ID_CANAL_SISTEMA = 2;

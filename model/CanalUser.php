@@ -16,7 +16,7 @@ use yii\helpers\VarDumper;
  * @property CanalNotificacion $canal
  * @property User $user
  */
-class CanalUser extends \yii\db\ActiveRecord
+class CanalUser extends BaseActiveRecord
 {
 
     const CANAL_EMAIL = 1;
@@ -122,7 +122,7 @@ class CanalUser extends \yii\db\ActiveRecord
     }
 
     public function guardar($id_user, $id_canal, $id_tipo_notificacion){
-        $transaccion = Yii::$app->db->beginTransaction();
+        $transaccion = static::getDb()->beginTransaction();
         try {
             /** Verificar si ya no esta creada la asociación */
             if (!isset(CanalUser::buscarPorUsuario($id_canal, $id_tipo_notificacion, $id_user)->id_canal)) {

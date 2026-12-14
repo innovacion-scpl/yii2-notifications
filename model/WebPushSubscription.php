@@ -4,9 +4,8 @@ namespace webzop\notifications\model;
 
 use ErrorException;
 use Minishlink\WebPush\Subscription;
-use yii\db\ActiveRecord;
 
-class WebPushSubscription extends ActiveRecord implements WebNotificationRecipient
+class WebPushSubscription extends BaseActiveRecord implements WebNotificationRecipient
 {
 
     /**

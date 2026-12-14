@@ -11,7 +11,6 @@ class ScreenChannel extends Channel
 {
     public function send(Notification $notification)
     {
-        $db = Yii::$app->getDb();
         $className = get_class($notification);
         $currTime = time();
         

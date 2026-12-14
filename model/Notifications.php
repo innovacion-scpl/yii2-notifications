@@ -17,7 +17,7 @@ use Yii;
  * @property integer $user_id
  * @property integer $created_at
  */
-class Notifications extends \yii\db\ActiveRecord
+class Notifications extends BaseActiveRecord
 {
     /**
      * @inheritdoc

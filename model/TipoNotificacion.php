@@ -17,7 +17,7 @@ use Yii;
  * @property TipoNotificacionCanal[] $tipoNotificacionCanals
  * @property CanalNotificacion[] $canals
  */
-class TipoNotificacion extends \yii\db\ActiveRecord
+class TipoNotificacion extends BaseActiveRecord
 {
     public $check_notify;
     public $check_es_seleccionable;
@@ -40,7 +40,7 @@ class TipoNotificacion extends \yii\db\ActiveRecord
         return [
             [['subject', 'content'], 'required'],
             [['subject', 'view'], 'string', 'max' => 100],
-            [['content'], 'string', 'max' => 300],
+            [['content'], 'string', 'max' => 600],
         ];
     }
 

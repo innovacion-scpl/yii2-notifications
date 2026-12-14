@@ -4,7 +4,7 @@ namespace webzop\notifications\controllers;
 
 use Yii;
 use yii\web\Controller;
-use yii\db\Query;
+use webzop\notifications\model\Notifications as NotificationsModel;
 use yii\data\Pagination;
 use yii\helpers\Url;
 use webzop\notifications\helpers\TimeElapsed;
@@ -23,8 +23,8 @@ class DefaultController extends Controller
     public function actionIndex()
     {
         $userId = Yii::$app->getUser()->getId();
-        $query = (new Query())
-            ->from('{{%notifications}}')
+        $query = NotificationsModel::find()
+            ->asArray()
             ->andWhere(['or', 'user_id = 0', 'user_id = :user_id'], [':user_id' => $userId]);
 
         $pagination = new Pagination([
@@ -49,8 +49,8 @@ class DefaultController extends Controller
     public function actionList()
     {
         $userId = Yii::$app->getUser()->getId();
-        $list = (new Query())
-            ->from('{{%notifications}}')
+        $list = NotificationsModel::find()
+            ->asArray()
             ->andWhere(['or', 'user_id = 0', 'user_id = :user_id'], [':user_id' => $userId])
             ->andWhere(['read' => 0])
             ->orderBy(['id' => SORT_DESC])
@@ -65,8 +65,8 @@ class DefaultController extends Controller
     {
         $limit = ($page - 1) * 6;
         $userId = Yii::$app->getUser()->getId();
-        $list = (new Query())
-            ->from('{{%notifications}}')
+        $list = NotificationsModel::find()
+            ->asArray()
             ->andWhere(['or', 'user_id = 0', 'user_id = :user_id'], [':user_id' => $userId])
             ->andWhere(['read' => 0])
             ->orderBy(['id' => SORT_DESC])
@@ -86,7 +86,7 @@ class DefaultController extends Controller
 
     public function actionRead($id)
     {
-        Yii::$app->getDb()->createCommand()->update('{{%notifications}}', ['read' => true], ['id' => $id])->execute();
+        NotificationsModel::updateAll(['read' => true], ['id' => $id]);
 
         if(Yii::$app->getRequest()->getIsAjax()){
             return $this->ajaxResponse(1);
@@ -97,7 +97,7 @@ class DefaultController extends Controller
 
     public function actionReadAll()
     {
-        Yii::$app->getDb()->createCommand()->update('{{%notifications}}', ['read' => true])->execute();
+        NotificationsModel::updateAll(['read' => true]);
         if(Yii::$app->getRequest()->getIsAjax()){
             return $this->ajaxResponse(1);
         }
@@ -109,7 +109,7 @@ class DefaultController extends Controller
 
     public function actionDeleteAll()
     {
-        Yii::$app->getDb()->createCommand()->delete('{{%notifications}}')->execute();
+        NotificationsModel::deleteAll();
 
         if(Yii::$app->getRequest()->getIsAjax()){
             return $this->ajaxResponse(1);
@@ -134,7 +134,7 @@ class DefaultController extends Controller
         }
 
         if(!empty($seen)){
-            Yii::$app->getDb()->createCommand()->update('{{%notifications}}', ['seen' => true], ['id' => $seen])->execute();
+            NotificationsModel::updateAll(['seen' => true], ['id' => $seen]);
         }
 
         return $notifs;
